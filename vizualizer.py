@@ -72,7 +72,7 @@ def normalize_drawing():
     img_array = np.array(pil_img).astype('float32') / 255.0
     
     # Invert colors (MNIST has white digits on black background)
-    img_array = 1.0 - img_array
+    # img_array = 1.0 - img_array
     
     return img_array
 
@@ -123,7 +123,7 @@ def draw_network_visualization():
     
     # Layer configurations: (num_neurons, label)
     layers_config = [
-        (16, "Input (784→16 shown)"),  # Show subset of input
+        (16, "Input (784->16 shown)"),  # Show subset of input
         (16, "Hidden Layer 1 (16)"),
         (16, "Hidden Layer 2 (16)"),
         (10, "Output (10)")
