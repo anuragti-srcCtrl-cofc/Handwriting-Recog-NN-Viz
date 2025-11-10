@@ -1,0 +1,45 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Trained models
+*.keras
+*.h5
+*.pb
+*.ckpt*
+
+# Training outputs
+training_history.png
+*.log
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (if you download MNIST separately)
+data/
+*.gz
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
