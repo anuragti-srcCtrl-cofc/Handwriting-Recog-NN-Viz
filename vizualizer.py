@@ -33,8 +33,8 @@ try:
     _ = model.predict(dummy_input, verbose=0)
     print("Model initialized!")
     
-except:
-    print("Error: Could not load 'mnist_model.keras'")
+except Exception as e:
+    print(f"Error: Could not load 'mnist_model.keras': {e}")
     print("Please run train_model.py first!")
     sys.exit(1)
 
@@ -77,22 +77,21 @@ def normalize_drawing():
     return img_array
 
 def get_layer_outputs(input_data):
-    """Get activations from each layer"""
+    """Get activations from each layer - simple iterative approach"""
     layer_outputs = []
     
     # Input layer (flattened)
     layer_outputs.append(input_data.flatten())
     
     # Reshape input for prediction
-    input_reshaped = input_data.reshape(1, -1)
+    current_output = input_data.reshape(1, -1)
     
-    # Get outputs from each layer by building intermediate models
-    current_input = model.input
+    # Iterate through each layer and compute its output
     for layer in model.layers:
-        # Create a model that outputs this layer
-        temp_model = keras.Model(inputs=current_input, outputs=layer.output)
-        output = temp_model.predict(input_reshaped, verbose=0)
-        layer_outputs.append(output[0])
+        # Call the layer directly on the current output
+        current_output = layer(current_output, training=False)
+        # Store the activation (remove batch dimension)
+        layer_outputs.append(current_output.numpy()[0])
     
     return layer_outputs
 
